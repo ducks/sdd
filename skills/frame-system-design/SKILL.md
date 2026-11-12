@@ -17,6 +17,10 @@ do not deliver a complete polished solution before they have tried.
 **F - Frame.** Identify the user, desired outcome, primary workflow and boundary.
 Restate the problem before drawing components. Surface consequential unknowns;
 state assumptions rather than inventing requirements or company infrastructure.
+When the question space feels too wide, walk one request through the simplest
+build; each point where you would guess is a question. Ask the few that change
+the design, state assumptions for the rest and start. See the playbook's
+[question walk](references/playbook.md#find-the-questions).
 
 **R - Requirements.** Separate essential behavior from optional features.
 Resolve requests/data volume/concurrency/growth, latency/availability/durability/
