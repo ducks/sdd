@@ -1,13 +1,13 @@
 # FRAME cheat sheet
 
-For the candidate, not the agent: something to glance at during a design
+For the candidate, not the agent: one screen to glance at during a design
 discussion. A map, not a script. If the interviewer jumps ahead, follow them
-and come back to whatever was skipped.
-
-## Phases
+and come back to whatever was skipped. The step-by-step questions are in
+[flow.md](flow.md).
 
 ```text
-F   0-10   Restate the problem. Run the opening questions below.
+F   0-10   Restate the problem. Ask the opening questions:
+           user / input / output / scale / speed / failure / context.
            Assume the rest out loud.
 
 R          Essential vs optional.
@@ -30,61 +30,3 @@ E   40-55  Which assumption changed? What does it break?
 
 Times assume 60 minutes; scale them to the actual budget.
 Every important decision: assumption -> choice -> trade-off -> validation.
-
-## Opening questions
-
-A default order to start from. Skip what the prompt already answered and stop
-once you know what to draw; four or five answers is usually enough.
-
-```text
-1 User     Who uses this, and how do they reach it: API, UI, another system?
-2 Input    What comes in? How big, and in what format?
-3 Output   What do they get back? Do they wait, poll or get notified?
-4 Scale    How many per day? Steady or bursty? Expected growth?
-5 Speed    How fast must it respond? How long does the work itself take?
-6 Failure  What must never be lost or done twice? What does the user see?
-7 Context  What must I fit into: existing systems, team, budget, deployment?
-```
-
-Then: name the constraint that matters most, state assumptions for the rest,
-and start drawing. "I'll assume X and Y and start simple; correct me if I'm off."
-
-What the answers steer:
-
-```text
-User, Output   -> interface shape, auth, how results are delivered
-Input          -> inline transfer vs direct-to-storage, limits
-Scale, Speed   -> sync vs async, queueing, capacity
-Failure        -> durability, retry bounds, idempotency
-Context        -> what you may reuse and what you must not add
-```
-
-## Flow
-
-The letters are a loop, not a line. New facts send you back to the design.
-
-```text
-Prompt
-  |
-  v
-Restate -> opening questions -> assume the rest aloud
-  |
-  v
-Simplest design, draw the data flow  <-----------------+
-  |                                                    |
-  v                                                    |
-Break it: follow a request through a failure           |
-  |                                                    |
-  v                                                    |
-New requirement or new fact?                           |
-  |-- yes: which assumption changed? smallest change --+
-  |
-  `-- no:  summarize: one request end to end, decisions, risks, measurements
-```
-
-```text
-Stuck on what to ask?     -> next opening question, or walk one request
-Interviewer jumps ahead?  -> follow, note what was skipped, return later
-Tempted to add a box?     -> which requirement needs it? what is simpler?
-Running out of time?      -> stop adding; walk one request end to end
-```
