@@ -10,15 +10,23 @@ Restated in one sentence:
 
 ## 1. Open
 
-- User:
-- Input:
-- Output:
-- Scale:
-- Speed / uptime:
-- Data (read/write, staleness):
-- Access:
-- Failure (never lost / never twice):
-- Context:
+### User
+
+### Input
+
+### Output
+
+### Scale
+
+### Speed / uptime
+
+### Data (read/write, staleness)
+
+### Access
+
+### Failure (never lost / never twice)
+
+### Context
 
 ## 2. Commit
 
