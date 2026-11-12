@@ -30,4 +30,34 @@ E   40-55  Which assumption changed? What does it break?
 
 Every important decision: assumption -> choice -> trade-off -> validation.
 
+## Flow
+
+The letters are a loop, not a line. New facts send you back to the design.
+
+```text
+Prompt
+  |
+  v
+Restate -> walk one request -> ask 3-5 -> assume the rest aloud
+  |
+  v
+Simplest design, draw the data flow  <-----------------+
+  |                                                    |
+  v                                                    |
+Break it: follow a request through a failure           |
+  |                                                    |
+  v                                                    |
+New requirement or new fact?                           |
+  |-- yes: which assumption changed? smallest change --+
+  |
+  `-- no:  summarize: one request end to end, decisions, risks, measurements
+```
+
+```text
+Stuck on what to ask?     -> walk one request; each guess is a question
+Interviewer jumps ahead?  -> follow, note what was skipped, return later
+Tempted to add a box?     -> which requirement needs it? what is simpler?
+Running out of time?      -> stop adding; walk one request end to end
+```
+
 Times assume 60 minutes; scale them to the actual budget.
