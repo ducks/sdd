@@ -7,7 +7,7 @@ the prompt or the interviewer already covered.
 ## 1. Open
 
 Restate the problem in one sentence, then ask in this order. Stop once you
-know what to draw; four or five answers is usually enough.
+know what to draw; you rarely need all nine.
 
 ```text
 1 User     Who uses this, and how do they reach it: API, UI, another system?
@@ -15,8 +15,11 @@ know what to draw; four or five answers is usually enough.
 3 Output   What do they get back? Do they wait, poll or get notified?
 4 Scale    How many per day? Steady or bursty? Expected growth?
 5 Speed    How fast must it respond? How long does the work itself take?
-6 Failure  What must never be lost or done twice? What does the user see?
-7 Context  What must I fit into: existing systems, team, budget, deployment?
+           How much downtime is acceptable?
+6 Data     Mostly reads or mostly writes? Is a slightly stale read acceptable?
+7 Access   Who may see whose data? Are customers isolated from each other?
+8 Failure  What must never be lost or done twice? What does the user see?
+9 Context  What must I fit into: existing systems, team, budget, deployment?
 ```
 
 What the answers steer:
@@ -24,7 +27,9 @@ What the answers steer:
 ```text
 User, Output   -> interface shape, auth, how results are delivered
 Input          -> inline transfer vs direct-to-storage, limits
-Scale, Speed   -> sync vs async, queueing, capacity
+Scale, Speed   -> sync vs async, queueing, capacity, redundancy
+Data           -> datastore choice, caching, consistency model
+Access         -> authorization boundaries, tenant isolation
 Failure        -> durability, retry bounds, idempotency
 Context        -> what you may reuse and what you must not add
 ```

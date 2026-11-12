@@ -7,7 +7,8 @@ and come back to whatever was skipped. The step-by-step questions are in
 
 ```text
 F   0-10   Restate the problem. Ask the opening questions:
-           user / input / output / scale / speed / failure / context.
+           user / input / output / scale / speed / data / access /
+           failure / context.
            Assume the rest out loud.
 
 R          Essential vs optional.
