@@ -17,6 +17,10 @@ do not deliver a complete polished solution before they have tried.
 **F - Frame.** Identify the user, desired outcome, primary workflow and boundary.
 Restate the problem before drawing components. Surface consequential unknowns;
 state assumptions rather than inventing requirements or company infrastructure.
+When the question space feels too wide, walk one request through the simplest
+build; each point where you would guess is a question. Ask the few that change
+the design, state assumptions for the rest and start. See the playbook's
+[question walk](references/playbook.md#find-the-questions).
 
 **R - Requirements.** Separate essential behavior from optional features.
 Resolve requests/data volume/concurrency/growth, latency/availability/durability/
@@ -51,6 +55,8 @@ rehearsal prompts and a closing checklist. Default pacing: 0–10 clarify,
 10–20 baseline architecture, 20–40 trade-offs/failure/observability,
 40–55 evolving requirements, 55–60 summary. Adjust to the interviewer rather
 than mechanically restarting phases or rushing into optional components.
+The [cheat sheet](references/cheatsheet.md) is a one-screen version for the
+candidate to keep at hand; offer it rather than reciting the playbook.
 
 Close with the end-to-end workflow, key decisions, unresolved risks and a concrete
 validation plan. In a review, distinguish observed reasoning from unanswered
