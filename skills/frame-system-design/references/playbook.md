@@ -48,7 +48,7 @@ New requirement:
 ## Rehearse an evolving problem
 
 Use a supplied interview prompt first. If none is provided, this is a synthetic
-practice case, not a claim about ICEYE's interview:
+practice case, not a claim about any company's interview:
 
 “Design a service that accepts image-processing jobs and lets a customer retrieve
 the result. Start by asking what matters to the customer.”
