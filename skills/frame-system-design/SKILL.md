@@ -57,6 +57,8 @@ rehearsal prompts and a closing checklist. Default pacing: 0–10 clarify,
 than mechanically restarting phases or rushing into optional components.
 The [cheat sheet](references/cheatsheet.md) is a one-screen version for the
 candidate to keep at hand; offer it rather than reciting the playbook.
+[flow.md](references/flow.md) is the step-by-step version: the opening
+questions as spoken, then commit, draw, break, evolve and close.
 
 Close with the end-to-end workflow, key decisions, unresolved risks and a concrete
 validation plan. In a review, distinguish observed reasoning from unanswered

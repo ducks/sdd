@@ -62,7 +62,10 @@ is a candidate question:
 | A step fails midway | What does the caller see? What must never be lost or repeated? | Retry bounds, idempotency, durability |
 
 Keep the questions whose answers would change what you draw; four or five is
-enough. Nobody expects the whole space covered.
+enough. Nobody expects the whole space covered. The [flow](flow.md)
+turns this walk into a fixed default order (user, input, output, scale, speed,
+data, access, failure, context) for when a ready-made opener is more useful
+than deriving one.
 
 A candidate who prefers building and finding where it breaks can do so openly:
 ask the two or three questions that matter most, then say “I'll assume X and Y

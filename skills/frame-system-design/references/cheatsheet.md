@@ -2,13 +2,14 @@
 
 For the candidate, not the agent: one screen to glance at during a design
 discussion. A map, not a script. If the interviewer jumps ahead, follow them
-and come back to whatever was skipped.
+and come back to whatever was skipped. The step-by-step questions are in
+[flow.md](flow.md).
 
 ```text
-F   0-10   Restate the problem.
-           Walk one request: who sends it / what data / how much, how often /
-           how they get the result / what if it fails midway.
-           Ask the 3-5 that change the design. Assume the rest out loud.
+F   0-10   Restate the problem. Ask the opening questions:
+           user / input / output / scale / speed / data / access /
+           failure / context.
+           Assume the rest out loud.
 
 R          Essential vs optional.
            Name the one constraint that shapes the design most.
@@ -28,6 +29,5 @@ E   40-55  Which assumption changed? What does it break?
            Key decisions, open risks, what I would measure first.
 ```
 
-Every important decision: assumption -> choice -> trade-off -> validation.
-
 Times assume 60 minutes; scale them to the actual budget.
+Every important decision: assumption -> choice -> trade-off -> validation.
