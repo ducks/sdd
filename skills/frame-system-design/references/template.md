@@ -49,30 +49,58 @@ client ->
 
 Source of truth:
 
-| Component | Why it exists (requirement) |
-|---|---|
-| | |
+Components, each with the requirement it serves:
+
+-
+-
 
 ## Decisions
 
-| Assumption | Choice | Alternative | Trade-off | Validate by |
-|---|---|---|---|---|
-| | | | | |
+Copy this block per decision.
+
+### Decision:
+
+- Assumption:
+- Choice:
+- Alternative:
+- Trade-off:
+- Validate by:
 
 ## 4. Break
 
-| Failure | User sees | Recovery | How I'd notice |
-|---|---|---|---|
-| Call times out | | | |
-| Sent twice | | | |
-| Worker dies mid-way | | | |
-| Arrivals outrun capacity | | | |
+### Call times out
+
+- User sees:
+- Recovery:
+- Noticed by:
+
+### Sent twice
+
+- User sees:
+- Recovery:
+- Noticed by:
+
+### Worker dies mid-way
+
+- User sees:
+- Recovery:
+- Noticed by:
+
+### Arrivals outrun capacity
+
+- User sees:
+- Recovery:
+- Noticed by:
 
 ## 5. Evolve
 
-| New requirement | Assumption it breaks | Smallest change | Validate by |
-|---|---|---|---|
-| | | | |
+Copy this block per change.
+
+### Change:
+
+- Assumption it breaks:
+- Smallest change:
+- Validate by:
 
 ## 6. Close
 
