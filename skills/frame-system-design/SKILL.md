@@ -55,6 +55,8 @@ rehearsal prompts and a closing checklist. Default pacing: 0–10 clarify,
 10–20 baseline architecture, 20–40 trade-offs/failure/observability,
 40–55 evolving requirements, 55–60 summary. Adjust to the interviewer rather
 than mechanically restarting phases or rushing into optional components.
+The [cheat sheet](references/cheatsheet.md) is a one-screen version for the
+candidate to keep at hand; offer it rather than reciting the playbook.
 
 Close with the end-to-end workflow, key decisions, unresolved risks and a concrete
 validation plan. In a review, distinguish observed reasoning from unanswered

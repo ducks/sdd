@@ -48,6 +48,8 @@ framework the task does not need.
 
 Use [the playbook](references/playbook.md) for prompts and pacing. Read
 [setup](references/setup.md) only when preparing the interview environment.
+The [cheat sheet](references/cheatsheet.md) is a one-screen version for the
+candidate to keep at hand.
 The exploration prompt explicitly forbids implementation; later prompts should
 name one bounded change, its constraints and relevant tests.
 
