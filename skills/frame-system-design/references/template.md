@@ -44,7 +44,7 @@ Out of scope:
 ## 3. Draw
 
 ```text
-client -> 
+client ->
 ```
 
 Source of truth:
