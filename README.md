@@ -13,7 +13,7 @@ Three engineering capabilities and two interview practice skills are included:
 | [codebase-foundation](skills/codebase-foundation/SKILL.md) | Project setup/improvement playbook following Jake's conventions | Native project checks and visual review; optional tested Rust example/checker |
 
 | [frame-system-design](skills/frame-system-design/SKILL.md) | FRAME decision worksheet and rehearsal prompts | Review checklist; no automated design grader |
-| [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/metric verification; no bundled application verifier |
+| [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/behavior verification; no bundled application verifier |
 
 No agent runtime, model API or hosted service is required to load these skills.
 The interview guides package knowledge and practice prompts; they do not claim
@@ -159,17 +159,17 @@ assessment of every foundation topic in this playbook.
 frame the problem, requirements/constraints, architecture, modes of failure and
 evolution. Decisions follow assumption → choice → trade-off → validation.
 
-[CODE](skills/code-live-coding/SKILL.md) structures a live Python exercise with AI:
-comprehend, outline, develop incrementally and evaluate tests plus real behavior.
-It includes the supplied Claude Code exploration prompt, observability reminders
-and the Neovim/Python/uv/Claude Code setup checklist. Both default to 60 minutes
-and can be loaded by any compatible agent. These are based on the supplied ICEYE
-preparation notes, not official company assessment criteria.
+[CODE](skills/code-live-coding/SKILL.md) structures a live coding exercise with AI
+in any language: comprehend, outline, develop incrementally and evaluate tests plus
+real behavior. It includes a read-only exploration prompt, a scoped development
+prompt, optional observability guidance and a setup checklist with one worked
+Python example profile. Both default to 60 minutes and can be loaded by any
+compatible agent. They are practice aids, not any company's assessment criteria.
 
 > Use frame-system-design to rehearse a 60-minute interview. Ask me to clarify
 > requirements, then introduce one changed constraint after I explain a baseline.
 
-> Use code-live-coding to review my plan for this Python exercise. Start with
+> Use code-live-coding to review my plan for this exercise. Start with
 > read-only inspection, then help me scope a small implementation and show how
 > I will verify tests and observable behavior.
 
