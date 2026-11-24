@@ -29,7 +29,8 @@ help: ## List available commands
 setup: ## Validate Python, Rust, Ruff, Make and Git; use nix-shell for tools
 	@python3 scripts/foundation.py setup
 format: ## Format foundation Python and Rust reference source
-	ruff format skills/codebase-foundation scripts tests/test_foundation.py
+	ruff format skills/codebase-foundation scripts tests/test_foundation.py tests/test_rust_foundation.py
+	cargo fmt --manifest-path skills/codebase-foundation/rust/Cargo.toml
 	cargo fmt --manifest-path skills/codebase-foundation/baseline/Cargo.toml
 lint: ## Check Python syntax, foundation style and Rust formatting
 	python3 scripts/foundation.py lint
@@ -48,3 +49,7 @@ verify-foundation: ## Exercise the Rust foundation in a disposable copy
 	python3 skills/codebase-foundation/verify/run.py --project skills/codebase-foundation/baseline --output runs/foundation.json --allow-exec
 foundation-controls: ## Run adversarial controls and mode demonstrations
 	python3 -m unittest discover -s tests -p 'test_foundation.py' -v
+
+.PHONY: verify-rust-foundation
+verify-rust-foundation: ## Exercise the standalone Rust blueprint and release controls
+	python3 -m unittest discover -s tests -p 'test_rust_foundation.py' -v

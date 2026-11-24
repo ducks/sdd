@@ -1,0 +1,11 @@
+[package]
+name = "rust-foundation"
+version = "20261122.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "A small, tested Rust CLI foundation with a repeatable development workflow"
+readme = "README.md"
+publish = false
+
+[dependencies]
