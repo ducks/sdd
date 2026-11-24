@@ -103,6 +103,11 @@ example preserves the synchronous domain API/CLI while adding background jobs.
 
 ## Use codebase-foundation
 
+For a new Rust project, [the working Rust baseline](skills/codebase-foundation/rust/README.md)
+provides Cargo, pinned Nix, Make, tests, demo data, a benchmark and local date-version
+release preparation. Copy it as a starting snapshot and adapt it; projects evolve
+independently. `make verify-rust-foundation` exercises it in a disposable Git checkout.
+
 Use this skill to set up a new project or improve an existing one using Jake's
 engineering conventions. It guides README and architecture documentation, Nix
 shells/flakes, Make commands, appropriate Docker/Compose, native tests, demo/test seed data, benchmarks, screenshot

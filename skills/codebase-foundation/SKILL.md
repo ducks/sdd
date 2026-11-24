@@ -82,6 +82,16 @@ NOT APPLICABLE; a file's existence is not proof that its workflow works. Use
 [the contract](references/contract.md) when checking completion, not as a demand
 to build infrastructure the project does not need.
 
+## Rust starting point
+
+For a new Rust CLI, inspect [rust/README.md](rust/README.md) and reuse the tested
+[rust/](rust/) baseline selectively. It follows Jake's Make/Nix/Cargo and date-version
+conventions, with tests, synthetic demo data, a checked benchmark, CI and safe local
+release preparation. Rename and adapt it for the requested application; preserve
+existing architecture in improve mode. A copied project is an independent snapshot,
+not required to synchronize future blueprint changes. See
+[Rust choices and sources](references/rust.md) for trade-offs and differences.
+
 ## Optional supporting example
 
 [baseline/](baseline/) is a tested Rust CLI example of Make and safe local release

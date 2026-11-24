@@ -20,7 +20,14 @@ def main():
             if "__pycache__" not in path.parts:
                 ast.parse(path.read_text(), filename=str(path))
         subprocess.run(
-            ["ruff", "check", "skills/codebase-foundation", "scripts", "tests/test_foundation.py"],
+            [
+                "ruff",
+                "check",
+                "skills/codebase-foundation",
+                "scripts",
+                "tests/test_foundation.py",
+                "tests/test_rust_foundation.py",
+            ],
             check=True,
         )
         subprocess.run(
@@ -31,6 +38,7 @@ def main():
                 "skills/codebase-foundation",
                 "scripts",
                 "tests/test_foundation.py",
+                "tests/test_rust_foundation.py",
             ],
             check=True,
         )
@@ -40,6 +48,17 @@ def main():
                 "fmt",
                 "--manifest-path",
                 "skills/codebase-foundation/baseline/Cargo.toml",
+                "--",
+                "--check",
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [
+                "cargo",
+                "fmt",
+                "--manifest-path",
+                "skills/codebase-foundation/rust/Cargo.toml",
                 "--",
                 "--check",
             ],
