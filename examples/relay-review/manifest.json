@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "assets/continuation.svg": "e8e4d93d0277e1cb963d3d532d169bba7a7baf14af4c03954d8d55d620553b0d",
+    "brand.toml": "d68267d7c7d1a2c9dafa3bbb3bf45c537e6639edfe632c922f4e5ad8ba1aa5a3",
+    "direction.md": "5bcb74532ca8ddfa08db57c44180a11b8bf4267a41b7768812f6ed2ef3b87c96",
+    "renderer": "67e371b253c17cdb0254a0ff26b28f3adc0c2c1249d39a7131ea7c273cab2487"
+  },
+  "outputs": {
+    "assets/image-0.svg": "e8e4d93d0277e1cb963d3d532d169bba7a7baf14af4c03954d8d55d620553b0d",
+    "brief.md": "b662fd41d2cf637c9cc19286cdff9c19bce5e176da46bb9f60d6bc2255990b23",
+    "index.html": "854b008693828c44bbb582438f837f46e2f3d0901d7e66495ec11976f9d591bc",
+    "tokens.css": "2db900ddf252d57e9834def41e2f3dc3594853795bea6bf3aad8c735834294fb"
+  },
+  "public": false,
+  "renderer_version": "1",
+  "schema_version": 1
+}

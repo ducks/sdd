@@ -27,6 +27,8 @@ def main():
                 "scripts",
                 "tests/test_foundation.py",
                 "tests/test_rust_foundation.py",
+                "skills/pixel-pusher/scripts",
+                "tests/test_pixel_pusher.py",
             ],
             check=True,
         )
@@ -39,6 +41,8 @@ def main():
                 "scripts",
                 "tests/test_foundation.py",
                 "tests/test_rust_foundation.py",
+                "skills/pixel-pusher/scripts",
+                "tests/test_pixel_pusher.py",
             ],
             check=True,
         )

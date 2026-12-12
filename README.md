@@ -4,7 +4,7 @@ A small experiment in packaging an engineering capability as an ordinary
 [Agent Skill](https://agentskills.io/specification): knowledge, a working
 baseline, adaptation guidance and independent executable acceptance checks.
 
-Four engineering capabilities and two interview practice skills are included:
+Four engineering capabilities, two interview practice skills, and a visual design skill are included:
 
 | Skill | Working reference | Verification |
 | --- | --- | --- |
@@ -12,9 +12,9 @@ Four engineering capabilities and two interview practice skills are included:
 | [reliable-worker](skills/reliable-worker/SKILL.md) | Python/SQLite durable jobs with a process supervisor | Retry, duplicate, crash, timeout and shutdown checks |
 | [codebase-foundation](skills/codebase-foundation/SKILL.md) | Project setup/improvement playbook following Jake's conventions | Native project checks and visual review; optional tested Rust example/checker |
 | [crud-app](skills/crud-app/SKILL.md) | TOML → standalone Django/SQLite reading-list or inventory app | HTTP CRUD, auth, ownership, validation, restart, migration and broken-app controls |
-
 | [frame-system-design](skills/frame-system-design/SKILL.md) | FRAME decision worksheet and rehearsal prompts | Review checklist; no automated design grader |
-| [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/metric verification; no bundled application verifier |
+| [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/behavior verification; no bundled application verifier |
+| [pixel-pusher](skills/pixel-pusher/SKILL.md) | Human-led brand workflow, TOML specification, and static repair-studio review | Data/export tests and documented human critique scenarios |
 
 No agent runtime, model API or hosted service is required to load these skills.
 The interview guides package knowledge and practice prompts; they do not claim
@@ -26,6 +26,37 @@ The question here is whether keeping a tested baseline and runtime verifier
 with adaptation guidance helps agents integrate capabilities into existing apps.
 The same acronym also means Spec-Driven Development elsewhere; this project
 does not replace that methodology. See [research and architecture](docs/research.md).
+
+## Use Pixel Pusher
+
+**For people who know where they want the pixels to go, but don't know how to move them.**
+
+Pixel Pusher supports discovery, naming, actual typography studies, art direction,
+execution, critique, localized iteration, and presentation. Human taste remains decisive;
+a disliked letterform is enough. One approved brief defaults to one cohesive execution.
+It packages a workflow, not a design platform, image provider, legal clearance service,
+or automatic taste evaluator. No model, proprietary app, or remote service is required.
+
+Copy `skills/pixel-pusher/` into your harness's skill directory, or load SKILL.md directly.
+Say “Use pixel-pusher to develop this identity” or “Use pixel-pusher to change only the
+wordmark.” Supply local fonts and applicable licenses; the skill never assumes that buying
+a font permits public redistribution. See [installation and usage](skills/pixel-pusher/references/usage.md),
+[specification](skills/pixel-pusher/references/specification.md), and the
+[complete worked example](skills/pixel-pusher/examples/relay/workflow.md).
+
+```sh
+nix-shell --run 'make verify-pixel-pusher'
+python3 skills/pixel-pusher/scripts/brand.py render skills/pixel-pusher/examples/relay/brand.toml --output /tmp/relay-review
+python3 skills/pixel-pusher/scripts/brand.py check skills/pixel-pusher/examples/relay/brand.toml --output /tmp/relay-review
+```
+
+The standard-library helper validates portable TOML and generates a plain static review
+sheet, Markdown brief, CSS tokens, and dependency fingerprints. It refuses overwrites,
+uses no network or model calls, and never publishes. A maintained export is in
+`examples/relay-review/`. Its platform-dependent system fonts are explicit; no commercial
+font files or reference-project imagery are redistributed. Richer presentations and physical
+applications remain agent/human work. [Behavioral scenarios](skills/pixel-pusher/references/evaluation.md)
+cover subjective decisions that deterministic tests cannot grade.
 
 ## Try the CRUD app factory
 
@@ -187,17 +218,17 @@ assessment of every foundation topic in this playbook.
 frame the problem, requirements/constraints, architecture, modes of failure and
 evolution. Decisions follow assumption → choice → trade-off → validation.
 
-[CODE](skills/code-live-coding/SKILL.md) structures a live Python exercise with AI:
-comprehend, outline, develop incrementally and evaluate tests plus real behavior.
-It includes the supplied Claude Code exploration prompt, observability reminders
-and the Neovim/Python/uv/Claude Code setup checklist. Both default to 60 minutes
-and can be loaded by any compatible agent. These are based on the supplied ICEYE
-preparation notes, not official company assessment criteria.
+[CODE](skills/code-live-coding/SKILL.md) structures a live coding exercise with AI
+in any language: comprehend, outline, develop incrementally and evaluate tests plus
+real behavior. It includes a read-only exploration prompt, a scoped development
+prompt, optional observability guidance and a setup checklist with one worked
+Python example profile. Both default to 60 minutes and can be loaded by any
+compatible agent. They are practice aids, not any company's assessment criteria.
 
 > Use frame-system-design to rehearse a 60-minute interview. Ask me to clarify
 > requirements, then introduce one changed constraint after I explain a baseline.
 
-> Use code-live-coding to review my plan for this Python exercise. Start with
+> Use code-live-coding to review my plan for this exercise. Start with
 > read-only inspection, then help me scope a small implementation and show how
 > I will verify tests and observable behavior.
 

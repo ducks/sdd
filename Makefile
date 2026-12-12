@@ -29,7 +29,7 @@ help: ## List available commands
 setup: ## Validate Python, Rust, Ruff, Make and Git; use nix-shell for tools
 	@python3 scripts/foundation.py setup
 format: ## Format foundation Python and Rust reference source
-	ruff format skills/codebase-foundation scripts tests/test_foundation.py tests/test_rust_foundation.py
+	ruff format skills/codebase-foundation scripts tests/test_foundation.py tests/test_rust_foundation.py skills/pixel-pusher/scripts tests/test_pixel_pusher.py
 	cargo fmt --manifest-path skills/codebase-foundation/rust/Cargo.toml
 	cargo fmt --manifest-path skills/codebase-foundation/baseline/Cargo.toml
 lint: ## Check Python syntax, foundation style and Rust formatting
@@ -61,3 +61,8 @@ verify-crud-example: ## Verify the generated inventory app over HTTP
 	python3 skills/crud-app/verify/run.py --project examples/inventory-app --output runs/crud-inventory.json --allow-exec
 crud-controls: ## Reject cross-user leaks and missing CSRF protection
 	python3 tests/crud_controls.py --allow-exec
+
+.PHONY: verify-pixel-pusher
+verify-pixel-pusher: ## Validate the brand skill, templates, export and negative controls
+	python3 -m unittest discover -s tests -p 'test_pixel_pusher.py' -v
+	python3 skills/pixel-pusher/scripts/brand.py check skills/pixel-pusher/examples/relay/brand.toml --output examples/relay-review
