@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'index' %}">← All @@PLURAL@@</a><h1>{{ record }}</h1>
+<dl class="card">
+@@DETAIL_ROWS@@
+</dl><div class="actions"><a class="button" href="{% url 'edit' record.pk %}">Edit</a><a href="{% url 'delete' record.pk %}">Delete</a></div>
+{% endblock %}

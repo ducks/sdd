@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install --require-hashes -r examples/catalog-monitored/requirements.txt
+      - run: python -m pip install --require-hashes -r skills/crud-app/baseline/requirements.txt
       - uses: dtolnay/rust-toolchain@1.94.1
         with:
           components: rustfmt,clippy

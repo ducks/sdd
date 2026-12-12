@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'index' %}">← All Inventory</a><h1>{{ record }}</h1>
+<dl class="card">
+<dt>Item name</dt><dd>{{ record.name|default_if_none:'—' }}</dd>
+<dt>Quantity on hand</dt><dd>{{ record.quantity|default_if_none:'—' }}</dd>
+<dt>Storage location</dt><dd>{{ record.location|default_if_none:'—' }}</dd>
+<dt>Reorder threshold</dt><dd>{{ record.reorder_at|default_if_none:'—' }}</dd>
+</dl><div class="actions"><a class="button" href="{% url 'edit' record.pk %}">Edit</a><a href="{% url 'delete' record.pk %}">Delete</a></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Delete @@SINGULAR@@?</h1><div class="card"><p>This permanently removes “{{ record }}”.</p>
+<form method="post">{% csrf_token %}<div class="actions"><button class="danger" type="submit">Delete</button><a href="{% url 'detail' record.pk %}">Keep it</a></div></form></div>
+{% endblock %}

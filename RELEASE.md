@@ -6,7 +6,7 @@ for the version being prepared. Tags use vVERSION. No release is being published
 as part of implementing this capability.
 
 Run `make setup`, `make check`, `make build`, `make release-check`, then
-`make release`. Check runs Python/worker/foundation tests. Release-check additionally runs all
+`make release`. Check runs Python/worker/foundation/CRUD tests. Release-check additionally runs all
 Docker-backed monitoring acceptance and negative controls, requiring an authorized
 Docker daemon. Use SDD_ISOLATED_DOCKER=1 with nix-shell when host plugins conflict;
 that creates only a disposable public-fixture client configuration.
