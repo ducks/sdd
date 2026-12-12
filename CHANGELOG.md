@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add a TOML-driven Django/SQLite CRUD app factory, reading-list baseline and
+  inventory example with independent HTTP verification and broken-app controls.
+- Exclude local app secrets and SQLite data from source bundles.
+
 ## 0.1.0
 
 - Package independently verified monitoring and durable worker capabilities.

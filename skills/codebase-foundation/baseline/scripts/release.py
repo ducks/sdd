@@ -180,6 +180,12 @@ def source_build():
                 relative = f.relative_to(ROOT)
                 if any(part in ("target", "dist", ".venv") for part in relative.parts):
                     continue
+                if (
+                    f.name in (".secret-key", ".env")
+                    or f.name.endswith(".sqlite")
+                    or ".sqlite-" in f.name
+                ):
+                    continue
                 members.append((str(relative), f.read_bytes(), 0o644))
     assert members, "empty source package"
     return archive(dist / "sdd-source.tar.gz", members)

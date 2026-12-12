@@ -6,7 +6,7 @@ adaptation; tests/ owns regression and negative controls; docs/evidence/ records
 actual execution. No agent runtime or model-provider integration belongs here.
 
 Use nix-shell, make setup, make check and make build. make check includes the
-Python tests and durable worker runtime/negative controls; Docker-backed monitoring
+Python tests, durable worker and CRUD app runtime/negative controls; Docker-backed monitoring
 checks are separate: make verify-baseline verify-example controls. New foundation
 checks run through make verify-foundation and make foundation-controls. Inspect
 runs/*.json for per-check evidence; expected failures inside negative controls are

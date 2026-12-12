@@ -4,13 +4,14 @@ A small experiment in packaging an engineering capability as an ordinary
 [Agent Skill](https://agentskills.io/specification): knowledge, a working
 baseline, adaptation guidance and independent executable acceptance checks.
 
-Three engineering capabilities and two interview practice skills are included:
+Four engineering capabilities and two interview practice skills are included:
 
 | Skill | Working reference | Verification |
 | --- | --- | --- |
 | [monitoring-stack](skills/monitoring-stack/SKILL.md) | Python HTTP service, Prometheus and Grafana | Real scrape/query checks and broken-stack controls |
 | [reliable-worker](skills/reliable-worker/SKILL.md) | Python/SQLite durable jobs with a process supervisor | Retry, duplicate, crash, timeout and shutdown checks |
 | [codebase-foundation](skills/codebase-foundation/SKILL.md) | Project setup/improvement playbook following Jake's conventions | Native project checks and visual review; optional tested Rust example/checker |
+| [crud-app](skills/crud-app/SKILL.md) | TOML → standalone Django/SQLite reading-list or inventory app | HTTP CRUD, auth, ownership, validation, restart, migration and broken-app controls |
 
 | [frame-system-design](skills/frame-system-design/SKILL.md) | FRAME decision worksheet and rehearsal prompts | Review checklist; no automated design grader |
 | [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/metric verification; no bundled application verifier |
@@ -25,6 +26,28 @@ The question here is whether keeping a tested baseline and runtime verifier
 with adaptation guidance helps agents integrate capabilities into existing apps.
 The same acronym also means Spec-Driven Development elsewhere; this project
 does not replace that methodology. See [research and architecture](docs/research.md).
+
+## Try the CRUD app factory
+
+The first complete-app recipe generates a small private list app. TOML describes
+the fields and constraints; the output is an ordinary Django project with real
+models, forms, templates and migrations. It runs without SDD or a model provider.
+The reading-list baseline and inventory example exercise different field types.
+
+From the repository root (commands are Nushell-compatible):
+
+```nu
+nix-shell --run 'make verify-crud verify-crud-example crud-controls'
+python3 skills/crud-app/scripts/create.py skills/crud-app/references/inventory.toml --output ../my-inventory
+```
+
+Follow the generated README to create an account and run locally. The factory
+refuses to overwrite existing directories. Customize the emitted source and use
+Django migrations for existing data; changing TOML does not hot-reconfigure a
+running app. This first recipe supports one collection per app with private
+ownership. Relationships, team roles, dynamic plugins and public deployment are
+outside its implemented scope. See the [definition contract](skills/crud-app/references/definition.md)
+and [execution evidence](docs/evidence/crud-app.md).
 
 ## Try monitoring-stack
 

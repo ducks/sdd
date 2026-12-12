@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<p class="eyebrow">{{ user.username }}'s workspace</p><h1>@@PLURAL@@</h1>
+<div class="toolbar"><form method="get"><label for="search">Search</label> <input id="search" name="q" value="{{ q }}" type="search"> <button type="submit">Find</button></form>
+<a class="button" href="{% url 'create' %}">Add @@SINGULAR@@</a></div>
+<ul class="items">{% for record in page %}
+<li class="card"><a href="{% url 'detail' record.pk %}">{{ record }}</a><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:'M j, Y' }}</time></li>
+{% empty %}<li class="card">{% if q %}No matches. Try another search.{% else %}Nothing here yet. Add your first @@SINGULAR@@.{% endif %}</li>{% endfor %}</ul>
+{% if page.has_other_pages %}<nav aria-label="Pages">{% if page.has_previous %}<a href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+Page {{ page.number }} of {{ page.paginator.num_pages }}
+{% if page.has_next %}<a href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+version = 1
+
+[app]
+title = "Workshop Stock"
+singular = "item"
+plural = "Inventory"
+
+[[fields]]
+name = "name"
+label = "Item name"
+type = "text"
+max_length = 120
+
+[[fields]]
+name = "quantity"
+label = "Quantity on hand"
+type = "integer"
+min = 0
+max = 1000000
+
+[[fields]]
+name = "location"
+label = "Storage location"
+type = "choice"
+choices = ["Workbench", "Cabinet", "Garage"]
+
+[[fields]]
+name = "reorder_at"
+label = "Reorder threshold"
+type = "integer"
+min = 0
+required = false

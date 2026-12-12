@@ -34,7 +34,7 @@ format: ## Format foundation Python and Rust reference source
 	cargo fmt --manifest-path skills/codebase-foundation/baseline/Cargo.toml
 lint: ## Check Python syntax, foundation style and Rust formatting
 	python3 scripts/foundation.py lint
-check: lint test verify-worker verify-worker-example worker-controls ## Complete non-Docker local verification
+check: lint test verify-worker verify-worker-example worker-controls verify-crud verify-crud-example crud-controls ## Complete non-Docker local verification
 build: ## Build and inspect the portable source bundle
 	python3 scripts/foundation.py source-build
 clean: ## Remove only the owned source distribution directory
@@ -53,3 +53,11 @@ foundation-controls: ## Run adversarial controls and mode demonstrations
 .PHONY: verify-rust-foundation
 verify-rust-foundation: ## Exercise the standalone Rust blueprint and release controls
 	python3 -m unittest discover -s tests -p 'test_rust_foundation.py' -v
+
+.PHONY: verify-crud verify-crud-example crud-controls
+verify-crud: ## Verify the generated reading-list app over HTTP
+	python3 skills/crud-app/verify/run.py --project skills/crud-app/baseline --output runs/crud-baseline.json --allow-exec
+verify-crud-example: ## Verify the generated inventory app over HTTP
+	python3 skills/crud-app/verify/run.py --project examples/inventory-app --output runs/crud-inventory.json --allow-exec
+crud-controls: ## Reject cross-user leaks and missing CSRF protection
+	python3 tests/crud_controls.py --allow-exec

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'index' %}">← All Books</a><h1>{{ record }}</h1>
+<dl class="card">
+<dt>Title</dt><dd>{{ record.title|default_if_none:'—' }}</dd>
+<dt>Author</dt><dd>{{ record.author|default_if_none:'—' }}</dd>
+<dt>Reading status</dt><dd>{{ record.status|default_if_none:'—' }}</dd>
+<dt>Finished on (YYYY-MM-DD)</dt><dd>{{ record.finished_on|default_if_none:'—' }}</dd>
+<dt>Notes</dt><dd>{{ record.notes|default_if_none:'—' }}</dd>
+</dl><div class="actions"><a class="button" href="{% url 'edit' record.pk %}">Edit</a><a href="{% url 'delete' record.pk %}">Delete</a></div>
+{% endblock %}

@@ -1,0 +1,37 @@
+version = 1
+
+[app]
+title = "Reading Room"
+singular = "book"
+plural = "Books"
+
+[[fields]]
+name = "title"
+label = "Title"
+type = "text"
+max_length = 160
+
+[[fields]]
+name = "author"
+label = "Author"
+type = "text"
+required = false
+
+[[fields]]
+name = "status"
+label = "Reading status"
+type = "choice"
+choices = ["To read", "Reading", "Finished"]
+
+[[fields]]
+name = "finished_on"
+label = "Finished on (YYYY-MM-DD)"
+type = "date"
+required = false
+
+[[fields]]
+name = "notes"
+label = "Notes"
+type = "long_text"
+required = false
+max_length = 4000
