@@ -4,7 +4,7 @@ A small experiment in packaging an engineering capability as an ordinary
 [Agent Skill](https://agentskills.io/specification): knowledge, a working
 baseline, adaptation guidance and independent executable acceptance checks.
 
-Four engineering capabilities and two interview practice skills are included:
+Four engineering capabilities, two interview practice skills, and a visual design skill are included:
 
 | Skill | Working reference | Verification |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Four engineering capabilities and two interview practice skills are included:
 
 | [frame-system-design](skills/frame-system-design/SKILL.md) | FRAME decision worksheet and rehearsal prompts | Review checklist; no automated design grader |
 | [code-live-coding](skills/code-live-coding/SKILL.md) | CODE prompts, pacing and setup checklist | Guides actual test/metric verification; no bundled application verifier |
+| [pixel-pusher](skills/pixel-pusher/SKILL.md) | Human-led brand workflow, TOML specification, and static repair-studio review | Data/export tests and documented human critique scenarios |
 
 No agent runtime, model API or hosted service is required to load these skills.
 The interview guides package knowledge and practice prompts; they do not claim
@@ -26,6 +27,37 @@ The question here is whether keeping a tested baseline and runtime verifier
 with adaptation guidance helps agents integrate capabilities into existing apps.
 The same acronym also means Spec-Driven Development elsewhere; this project
 does not replace that methodology. See [research and architecture](docs/research.md).
+
+## Use Pixel Pusher
+
+**For people who know where they want the pixels to go, but don't know how to move them.**
+
+Pixel Pusher supports discovery, naming, actual typography studies, art direction,
+execution, critique, localized iteration, and presentation. Human taste remains decisive;
+a disliked letterform is enough. One approved brief defaults to one cohesive execution.
+It packages a workflow, not a design platform, image provider, legal clearance service,
+or automatic taste evaluator. No model, proprietary app, or remote service is required.
+
+Copy `skills/pixel-pusher/` into your harness's skill directory, or load SKILL.md directly.
+Say “Use pixel-pusher to develop this identity” or “Use pixel-pusher to change only the
+wordmark.” Supply local fonts and applicable licenses; the skill never assumes that buying
+a font permits public redistribution. See [installation and usage](skills/pixel-pusher/references/usage.md),
+[specification](skills/pixel-pusher/references/specification.md), and the
+[complete worked example](skills/pixel-pusher/examples/relay/workflow.md).
+
+```sh
+nix-shell --run 'make verify-pixel-pusher'
+python3 skills/pixel-pusher/scripts/brand.py render skills/pixel-pusher/examples/relay/brand.toml --output /tmp/relay-review
+python3 skills/pixel-pusher/scripts/brand.py check skills/pixel-pusher/examples/relay/brand.toml --output /tmp/relay-review
+```
+
+The standard-library helper validates portable TOML and generates a plain static review
+sheet, Markdown brief, CSS tokens, and dependency fingerprints. It refuses overwrites,
+uses no network or model calls, and never publishes. A maintained export is in
+`examples/relay-review/`. Its platform-dependent system fonts are explicit; no commercial
+font files or reference-project imagery are redistributed. Richer presentations and physical
+applications remain agent/human work. [Behavioral scenarios](skills/pixel-pusher/references/evaluation.md)
+cover subjective decisions that deterministic tests cannot grade.
 
 ## Try the CRUD app factory
 

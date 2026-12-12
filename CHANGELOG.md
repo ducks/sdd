@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Pixel Pusher: portable brand-development guidance, structured TOML, review
+  exports, fictional repair-studio example, and data/iteration validation.
+
 - Add a TOML-driven Django/SQLite CRUD app factory, reading-list baseline and
   inventory example with independent HTTP verification and broken-app controls.
 - Exclude local app secrets and SQLite data from source bundles.

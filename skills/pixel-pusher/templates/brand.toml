@@ -1,0 +1,66 @@
+schema_version = 1
+revision = 1
+unresolved = ["Select a direction with the user; replace this template's example values."]
+
+[project]
+id = "working-concept"
+name = "Working Name"
+descriptor = "Working descriptor"
+audience = "Audience to establish"
+purpose = "Purpose to establish"
+brief = "project-brief.md"
+history = "Not yet established"
+preserve = "To establish"
+remove = "To establish"
+
+[direction]
+name = "Working direction"
+idea = "An idea to explore, not a selected identity."
+philosophy = "Human taste drives decisions."
+emotion = "To establish"
+graphic = "To establish; no mandatory symbol"
+illustration = "Not required unless meaningful to this project"
+photography = "Not required unless meaningful to this project"
+exclusions = ["Unrequested extra directions", "Invented business facts"]
+
+# Neutral review-sheet example only, not a recommended brand palette.
+[colors]
+surface = "#202020"
+ink = "#F4F4F4"
+accent = "#C6D6FF"
+
+[[fonts]]
+id = "display"
+role = "display"
+family = "sans-serif"
+kind = "system"
+license = "Platform-provided; no files copied"
+license_ref = "Confirm the actual selected font for final use"
+web_embedding = "unknown"
+redistribution = "unknown"
+weight = 700
+style = "normal"
+tracking = 0.0
+axes = {}
+features = {}
+
+[language]
+tagline = "Working tagline"
+samples = ["Replace with representative copy"]
+
+[[applications]]
+id = "review"
+name = "Review specimen"
+requirements = ["Typeset the actual working name", "Establish real application constraints"]
+assets = []
+
+[approval]
+status = "draft"
+revision = 1
+by = ""
+note = "Template, not an approved identity"
+
+[naming]
+status = "not-checked"
+note = "Working name only; no preliminary or legal clearance."
+sources = []
