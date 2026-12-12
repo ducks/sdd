@@ -395,10 +395,10 @@ def outputs(source, public=False):
         if font["role"] == "body":
             css.append(f"body{{{rule}}}")
         fonts.append(
-            f"<article><h3>{esc(font['family'])} / {esc(font['role'])}</h3>"
+            f"<article><h3>Requested: {esc(font['family'])} / {esc(font['role'])}</h3>"
             f'<p class="specimen font-{index}">{esc(spec["project"]["name"])}</p>'
             f'<p class="font-{index}">Aa Bb Ee Rr — 0123456789 &amp; ,.</p>'
-            f"<small>{esc(font['kind'])} font; actual loading and glyphs require rendered review.</small></article>"
+            f"<small>{esc(font['kind'])} font; may display a fallback. Verify actual loading and glyphs before selecting type.</small></article>"
         )
     art = []
     for index, asset in enumerate(spec.get("assets", [])):
